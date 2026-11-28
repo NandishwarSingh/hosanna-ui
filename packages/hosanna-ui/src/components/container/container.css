@@ -1,0 +1,36 @@
+@layer hosanna.components {
+  .hos-container {
+    /* Not width: 100%. With content-box that adds the inline padding *outside*
+     * a box already as wide as the parent, overflowing every viewport narrower
+     * than the max-width by exactly the padding. width: auto lets a block
+     * element fill its parent and subtract the padding from the content box
+     * instead; max-width still caps the content column at the token value, and
+     * margin-inline: auto still centres it once that cap engages. */
+    width: auto;
+    margin-inline: auto;
+    padding-inline: var(--hos-container-padding, var(--hos-space-4));
+    /* The padding is part of the max-width, so the content column is exactly
+     * the token value rather than the token plus padding. */
+    box-sizing: content-box;
+    max-width: var(--hos-container-xl);
+  }
+
+  .hos-container[data-size="sm"] {
+    max-width: var(--hos-container-sm);
+  }
+  .hos-container[data-size="md"] {
+    max-width: var(--hos-container-md);
+  }
+  .hos-container[data-size="lg"] {
+    max-width: var(--hos-container-lg);
+  }
+  .hos-container[data-size="xl"] {
+    max-width: var(--hos-container-xl);
+  }
+  .hos-container[data-size="2xl"] {
+    max-width: var(--hos-container-2xl);
+  }
+  .hos-container[data-size="full"] {
+    max-width: none;
+  }
+}

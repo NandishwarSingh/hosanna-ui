@@ -1,0 +1,79 @@
+@layer hosanna.base {
+  html {
+    font-family: var(--hos-font-sans);
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+  }
+
+  body {
+    background-color: var(--hos-bg);
+    color: var(--hos-fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv05", "ss01";
+  }
+
+  ::selection {
+    background-color: var(--hos-accent-subtle);
+    color: var(--hos-fg);
+  }
+
+  /* The one focus ring. Every component either inherits this or reproduces it
+   * exactly via the --hos-ring tokens; there is no second focus style in the
+   * library. :focus-visible means keyboard users get it and mouse users don't. */
+  :focus-visible,
+  .hos-focus-ring:focus-visible,
+  [data-hos-focus]:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+    border-radius: var(--hos-radius-sm);
+  }
+
+  /* Scrollbars styled to match the surface ramp. Firefox gets the standard
+   * two-value property; WebKit/Blink get the pseudo-elements. */
+  * {
+    scrollbar-color: var(--hos-border-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--hos-border-strong);
+    border: 3px solid transparent;
+    border-radius: var(--hos-radius-full);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--hos-fg-subtle);
+    background-clip: content-box;
+  }
+
+  /* Reduced motion collapses the duration tokens at the source, so every
+   * component that animates via var(--hos-dur-*) is covered without each one
+   * needing its own media query. Durations go to 1ms rather than 0 so
+   * transitionend / animationend still fire and presence logic keeps working. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --hos-dur-instant: 1ms;
+      --hos-dur-fast: 1ms;
+      --hos-dur-base: 1ms;
+      --hos-dur-slow: 1ms;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

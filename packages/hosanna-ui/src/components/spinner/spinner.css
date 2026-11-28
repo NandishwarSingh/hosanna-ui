@@ -1,0 +1,122 @@
+@layer hosanna.components {
+  .hos-spinner {
+    display: inline-block;
+    flex: none;
+    color: currentColor;
+    vertical-align: middle;
+  }
+
+  /* --- ring ---------------------------------------------------------------- */
+
+  .hos-spinner__track {
+    stroke: currentColor;
+    opacity: 0.2;
+  }
+
+  .hos-spinner__indicator {
+    stroke: currentColor;
+    transform-origin: center;
+    /* Two animations at once: one rotates the arc, the other grows and shrinks
+     * it. Combined, the arc appears to accelerate and slow down — the same
+     * effect as the Material indeterminate spinner, with no JS frame loop. */
+    animation:
+      hos-spin 1.4s linear infinite,
+      hos-spinner-dash 1.4s ease-in-out infinite;
+  }
+
+  @keyframes hos-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes hos-spinner-dash {
+    0% {
+      stroke-dasharray: 1 57;
+      stroke-dashoffset: 0;
+    }
+    50% {
+      stroke-dasharray: 40 57;
+      stroke-dashoffset: -12;
+    }
+    100% {
+      stroke-dasharray: 1 57;
+      stroke-dashoffset: -56;
+    }
+  }
+
+  /* --- dots ---------------------------------------------------------------- */
+
+  .hos-spinner__dot {
+    fill: currentColor;
+    transform-origin: center;
+    animation: hos-spinner-pulse 1s ease-in-out infinite;
+  }
+
+  .hos-spinner__dot:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .hos-spinner__dot:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+
+  @keyframes hos-spinner-pulse {
+    0%,
+    70%,
+    100% {
+      opacity: 0.25;
+      scale: 0.75;
+    }
+    35% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  /* --- bars ---------------------------------------------------------------- */
+
+  .hos-spinner__bar {
+    fill: currentColor;
+    transform-origin: center;
+    animation: hos-spinner-stretch 1s ease-in-out infinite;
+  }
+
+  .hos-spinner__bar:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .hos-spinner__bar:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  @keyframes hos-spinner-stretch {
+    0%,
+    70%,
+    100% {
+      scale: 1 0.6;
+      opacity: 0.4;
+    }
+    35% {
+      scale: 1 1.5;
+      opacity: 1;
+    }
+  }
+
+  /* Motion is the entire content of this component, so it cannot just be
+   * removed. Slow it right down and drop the scaling instead — the busy state
+   * stays legible without anything darting about. */
+  @media (prefers-reduced-motion: reduce) {
+    .hos-spinner__indicator {
+      animation:
+        hos-spin 2.4s linear infinite,
+        hos-spinner-dash 2.4s ease-in-out infinite;
+    }
+
+    .hos-spinner__dot,
+    .hos-spinner__bar {
+      animation-duration: 2s;
+      scale: 1;
+    }
+  }
+}

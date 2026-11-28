@@ -1,0 +1,62 @@
+/* Declaration-only partial — spliced into a selector by the CSS build.
+ * Do not add selectors here. */
+color-scheme: dark;
+
+--hos-bg: #1a1814;
+--hos-bg-sunken: #131210;
+--hos-surface: #221f1a;
+--hos-surface-raised: #221f1a;
+--hos-surface-overlay: #221f1a;
+--hos-surface-hover: rgb(241 239 231 / 0.05);
+--hos-surface-active: rgb(241 239 231 / 0.08);
+--hos-surface-selected: #122a3a;
+
+--hos-fg: #f1efe7;
+--hos-fg-muted: #b0ada2;
+--hos-fg-subtle: #7c7a6f;
+--hos-fg-on-accent: #06283d;
+--hos-fg-inverted: #1a1814;
+
+--hos-border: #2c2a23;
+--hos-border-subtle: #232119;
+--hos-border-strong: #3b382f;
+--hos-border-accent: rgb(56 189 248 / 0.45);
+
+--hos-accent: #38bdf8;
+--hos-accent-hover: #7dd3fc;
+--hos-accent-active: #0ea5e9;
+--hos-accent-subtle: #122a3a;
+--hos-accent-fg: #7dd3fc;
+
+--hos-danger: #e07a5f;
+--hos-danger-hover: #eb9880;
+--hos-danger-active: #c96548;
+--hos-danger-subtle: #2a1b16;
+--hos-danger-fg: #e07a5f;
+--hos-danger-on: #2a1611;
+
+--hos-success: #7fb069;
+--hos-success-subtle: #1c2418;
+--hos-success-fg: #93c47d;
+--hos-success-on: #16210f;
+
+--hos-warning: #d9a441;
+--hos-warning-subtle: #2a2216;
+--hos-warning-fg: #e5b95f;
+--hos-warning-on: #241c0d;
+
+--hos-info: #38bdf8;
+--hos-info-subtle: #122a3a;
+--hos-info-fg: #7dd3fc;
+--hos-info-on: #06283d;
+
+--hos-ring: #38bdf8;
+--hos-ring-offset-color: #1a1814;
+--hos-backdrop: rgb(0 0 0 / 0.55);
+--hos-skeleton: rgb(241 239 231 / 0.06);
+--hos-skeleton-shine: rgb(241 239 231 / 0.1);
+
+--hos-shadow-sm: 0 1px 1px rgb(0 0 0 / 0.3);
+--hos-shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 20px rgb(0 0 0 / 0.45);
+--hos-shadow-lg: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 34px rgb(0 0 0 / 0.55);
+--hos-shadow-inset-top: inset 0 1px 0 rgb(241 239 231 / 0.05);

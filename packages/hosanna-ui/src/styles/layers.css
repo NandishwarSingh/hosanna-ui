@@ -1,0 +1,8 @@
+/* Cascade order for everything the library ships.
+ *
+ * Declaring the order once, up front, is what lets a consuming app override any
+ * component style with a plain single-class selector — no !important, no
+ * specificity escalation. Anything the app writes outside these layers wins
+ * automatically, because unlayered styles beat layered ones.
+ */
+@layer hosanna.reset, hosanna.tokens, hosanna.base, hosanna.components, hosanna.utilities;

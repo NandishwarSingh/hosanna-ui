@@ -1,0 +1,83 @@
+@layer hosanna.components {
+  .hos-textarea {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hos-textarea__control {
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--hos-space-2) var(--hos-control-px-md);
+
+    background-color: var(--hos-surface);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    color: var(--hos-fg);
+
+    font-family: inherit;
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+
+    /* Vertical only: a horizontally resizable textarea escapes its form column
+     * and breaks the layout around it. */
+    resize: vertical;
+
+    transition:
+      border-color var(--hos-dur-fast) var(--hos-ease-out),
+      box-shadow var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-textarea__control::placeholder {
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-textarea__control:hover:not(:disabled) {
+    border-color: var(--hos-border-strong);
+  }
+
+  .hos-textarea__control:focus-visible,
+  .hos-textarea__control:focus {
+    border-color: var(--hos-accent);
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: 0;
+  }
+
+  .hos-textarea[data-invalid] .hos-textarea__control {
+    border-color: var(--hos-danger);
+  }
+
+  .hos-textarea[data-invalid] .hos-textarea__control:focus {
+    outline-color: var(--hos-danger);
+  }
+
+  .hos-textarea__control:disabled {
+    background-color: var(--hos-bg-sunken);
+    color: var(--hos-fg-subtle);
+    -webkit-text-fill-color: var(--hos-fg-subtle);
+    opacity: 1;
+    cursor: not-allowed;
+    resize: none;
+  }
+
+  /* The height is being driven from JS; a drag handle would fight it. */
+  .hos-textarea[data-auto-resize] .hos-textarea__control {
+    resize: none;
+    overflow-y: hidden;
+  }
+
+  .hos-textarea__count {
+    align-self: flex-end;
+    margin-top: var(--hos-space-1);
+    font-size: var(--hos-text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-textarea__count[data-near-limit] {
+    color: var(--hos-warning-fg);
+  }
+}

@@ -1,0 +1,101 @@
+@layer hosanna.reset {
+  /* A deliberately small reset. It normalises the things that actively fight a
+   * design system (inherited box model, form control typography, default
+   * margins) and nothing else — it is not trying to be normalize.css. */
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    tab-size: 4;
+  }
+
+  body {
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Media defaults to block so images stop sitting on a text baseline. */
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    vertical-align: middle;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Form controls do not inherit typography by default — the single most
+   * common source of "why is my input a different font". */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  /* Long unbroken strings (URLs, IDs, hashes) must not blow out a layout. */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  ol[class],
+  ul[class] {
+    list-style: none;
+    padding: 0;
+  }
+
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  /* The library draws its own focus ring on every interactive element. Removing
+   * the UA outline here is only safe BECAUSE of that — see base.css. */
+  :focus-visible {
+    outline: none;
+  }
+}

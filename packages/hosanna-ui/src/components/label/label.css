@@ -1,0 +1,37 @@
+@layer hosanna.components {
+  .hos-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hos-space-1);
+
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-fg);
+
+    /* Clicking a label focuses its control, so it should not double as a text
+     * selection target. */
+    user-select: none;
+  }
+
+  .hos-label[data-size="sm"] {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+  }
+
+  .hos-label__required {
+    color: var(--hos-danger-fg);
+    font-weight: var(--hos-weight-normal);
+  }
+
+  .hos-label__optional {
+    color: var(--hos-fg-subtle);
+    font-weight: var(--hos-weight-normal);
+    font-size: var(--hos-text-xs);
+  }
+
+  .hos-label[data-disabled="true"] {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,78 @@
+@layer hosanna.components {
+  .hos-popover {
+    z-index: var(--hos-z-popover);
+    /* Placement is written as a transform by the positioner; `position: fixed`
+     * is what makes those viewport coordinates correct and keeps the panel free
+     * of any ancestor's overflow or transform. */
+    position: fixed;
+
+    min-width: 180px;
+    max-width: min(92vw, 360px);
+    max-height: var(--hos-available-height, none);
+    overflow-y: auto;
+
+    padding: var(--hos-space-3);
+
+    background-color: var(--hos-surface-overlay);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    box-shadow: var(--hos-shadow-lg);
+    color: var(--hos-fg);
+    font-size: var(--hos-text-base);
+
+    outline: none;
+    transform-origin: var(--hos-transform-origin, center);
+  }
+
+  .hos-popover[data-state="open"] {
+    animation: hos-pop-in var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-popover[data-state="closed"] {
+    animation: hos-pop-out var(--hos-dur-instant) var(--hos-ease-in) forwards;
+  }
+
+  /* A rotated square peeking out from under the panel. Two of its four borders
+   * are drawn so it matches the panel's edge on whichever side it sits. */
+  .hos-popover__arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    rotate: 45deg;
+
+    background-color: var(--hos-surface-overlay);
+    border: var(--hos-border-width) solid var(--hos-border);
+  }
+
+  .hos-popover[data-side="bottom"] .hos-popover__arrow {
+    top: -5px;
+    left: var(--hos-arrow-x, 50%);
+    margin-left: -4px;
+    border-block-end: none;
+    border-inline-end: none;
+  }
+
+  .hos-popover[data-side="top"] .hos-popover__arrow {
+    bottom: -5px;
+    left: var(--hos-arrow-x, 50%);
+    margin-left: -4px;
+    border-block-start: none;
+    border-inline-start: none;
+  }
+
+  .hos-popover[data-side="right"] .hos-popover__arrow {
+    left: -5px;
+    top: var(--hos-arrow-y, 50%);
+    margin-top: -4px;
+    border-block-start: none;
+    border-inline-end: none;
+  }
+
+  .hos-popover[data-side="left"] .hos-popover__arrow {
+    right: -5px;
+    top: var(--hos-arrow-y, 50%);
+    margin-top: -4px;
+    border-block-end: none;
+    border-inline-start: none;
+  }
+}

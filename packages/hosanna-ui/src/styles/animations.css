@@ -1,0 +1,188 @@
+@layer hosanna.components {
+  /* Shared enter/exit keyframes.
+   *
+   * Every overlay in the library animates via `@keyframes` rather than
+   * `transition`, because `usePresence` unmounts on `animationend` — a
+   * transition on an element being removed frequently never completes, which
+   * would strand the node in the DOM forever.
+   *
+   * Keyframes are global regardless of which file declares them, so they live
+   * here rather than being redefined per component.
+   *
+   * Every *exit* animation must be declared `forwards`. Without a fill mode the
+   * element reverts to its base style the instant the animation ends — fully
+   * opaque again — and it stays that way until `animationend` reaches React and
+   * React unmounts it, a frame or more later. The result is that every overlay
+   * flashes back to full brightness as the last thing it does before
+   * disappearing. `forwards` holds the final keyframe until the node is gone. */
+
+  /* Anchored panels: popover, menu, select, combobox. Scales from
+   * --hos-transform-origin, which the positioner sets to the anchor's edge. */
+  @keyframes hos-pop-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 -2px;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hos-pop-out {
+    from {
+      opacity: 1;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 0.98;
+    }
+  }
+
+  /* Backdrops. */
+  @keyframes hos-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes hos-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* Centred dialogs: a short rise, not a bounce. */
+  @keyframes hos-dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.98;
+      translate: 0 6px;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hos-dialog-out {
+    from {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+    to {
+      opacity: 0;
+      scale: 0.99;
+      translate: 0 4px;
+    }
+  }
+
+  /* Edge-anchored surfaces. Direction is chosen by data-side on the panel. */
+  @keyframes hos-slide-in-right {
+    from {
+      translate: 100% 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hos-slide-out-right {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 100% 0;
+    }
+  }
+
+  @keyframes hos-slide-in-left {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hos-slide-out-left {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: -100% 0;
+    }
+  }
+
+  @keyframes hos-slide-in-bottom {
+    from {
+      translate: 0 100%;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hos-slide-out-bottom {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes hos-slide-in-top {
+    from {
+      translate: 0 -100%;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hos-slide-out-top {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -100%;
+    }
+  }
+
+  /* Toasts enter from the edge they are stacked against. */
+  @keyframes hos-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      scale: 0.98;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes hos-toast-out {
+    from {
+      opacity: 1;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+}

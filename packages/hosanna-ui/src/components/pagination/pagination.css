@@ -1,0 +1,90 @@
+@layer hosanna.components {
+  .hos-pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-1);
+  }
+
+  .hos-pagination__list {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-1);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .hos-pagination__page,
+  .hos-pagination__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: var(--hos-control-h-sm);
+    height: var(--hos-control-h-sm);
+    padding-inline: var(--hos-space-1-5);
+
+    font-size: var(--hos-text-sm);
+    /* Tabular figures stop the buttons resizing as the digits change. */
+    font-variant-numeric: tabular-nums;
+    color: var(--hos-fg-muted);
+
+    border: var(--hos-border-width) solid transparent;
+    border-radius: var(--hos-radius-sm);
+    cursor: pointer;
+
+    transition:
+      background-color var(--hos-dur-fast) var(--hos-ease-out),
+      color var(--hos-dur-fast) var(--hos-ease-out),
+      border-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-pagination__page:hover:not(:disabled),
+  .hos-pagination__arrow:hover:not(:disabled) {
+    background-color: var(--hos-surface-hover);
+    color: var(--hos-fg);
+  }
+
+  .hos-pagination__page:focus-visible,
+  .hos-pagination__arrow:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  .hos-pagination__page[data-current] {
+    background-color: var(--hos-accent-subtle);
+    border-color: var(--hos-border-accent);
+    color: var(--hos-accent-fg);
+    font-weight: var(--hos-weight-medium);
+  }
+
+  .hos-pagination__page:disabled,
+  .hos-pagination__arrow:disabled {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .hos-pagination__arrow > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hos-pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--hos-control-h-sm);
+    height: var(--hos-control-h-sm);
+    color: var(--hos-fg-subtle);
+    user-select: none;
+  }
+
+  .hos-pagination__summary {
+    padding-inline: var(--hos-space-2);
+    font-size: var(--hos-text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--hos-fg-muted);
+    white-space: nowrap;
+  }
+}

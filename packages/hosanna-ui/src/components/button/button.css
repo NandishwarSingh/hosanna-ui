@@ -1,0 +1,176 @@
+@layer hosanna.components {
+  .hos-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hos-control-gap);
+    flex: none;
+
+    height: var(--hos-button-h-md);
+    padding-inline: var(--hos-control-px-md);
+
+    font-family: inherit;
+    font-size: var(--hos-text-base);
+    line-height: 1;
+    font-weight: var(--hos-weight-medium);
+    white-space: nowrap;
+    text-decoration: none;
+
+    border: var(--hos-border-width) solid transparent;
+    border-radius: var(--hos-radius-md);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Only colour and shadow transition. Animating geometry on a control this
+     * small reads as sloppiness rather than polish. */
+    transition:
+      background-color var(--hos-dur-fast) var(--hos-ease-out),
+      border-color var(--hos-dur-fast) var(--hos-ease-out),
+      color var(--hos-dur-fast) var(--hos-ease-out),
+      box-shadow var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-button[data-size="sm"] {
+    height: var(--hos-button-h-sm);
+    padding-inline: var(--hos-control-px-sm);
+    font-size: var(--hos-text-sm);
+    border-radius: var(--hos-radius-sm);
+  }
+
+  .hos-button[data-size="lg"] {
+    height: var(--hos-button-h-lg);
+    padding-inline: var(--hos-control-px-lg);
+    font-size: var(--hos-text-md);
+  }
+
+  .hos-button[data-full-width] {
+    width: 100%;
+  }
+
+  .hos-button:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  /* Covers both the real `disabled` attribute and the aria-disabled used while
+   * loading, so the two states look identical. */
+  .hos-button:disabled,
+  .hos-button[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .hos-button:disabled:not([data-loading]) {
+    opacity: 0.5;
+  }
+
+  .hos-button__label {
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hos-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .hos-button__icon > svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  /* --- loading ------------------------------------------------------------- */
+
+  /* The label keeps its box and just goes invisible, and the spinner is taken
+   * out of flow on top of it. The button's width therefore never changes when
+   * it starts loading — a control that resizes under the cursor is how you get
+   * an accidental click on whatever was next to it. */
+  .hos-button[data-loading] .hos-button__label {
+    visibility: hidden;
+  }
+
+  .hos-button__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  /* --- variants ------------------------------------------------------------ */
+
+  .hos-button[data-variant="primary"] {
+    background-color: var(--hos-accent);
+    color: var(--hos-fg-on-accent);
+    box-shadow: var(--hos-shadow-inset-top);
+  }
+
+  .hos-button[data-variant="primary"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-accent-hover);
+  }
+
+  .hos-button[data-variant="primary"]:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-accent-active);
+  }
+
+  .hos-button[data-variant="secondary"] {
+    background-color: var(--hos-surface);
+    border-color: var(--hos-border);
+    color: var(--hos-fg);
+  }
+
+  .hos-button[data-variant="secondary"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-surface-raised);
+    border-color: var(--hos-border-strong);
+  }
+
+  .hos-button[data-variant="secondary"]:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-surface-active);
+  }
+
+  .hos-button[data-variant="ghost"] {
+    background-color: transparent;
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-button[data-variant="ghost"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-surface-hover);
+    color: var(--hos-fg);
+  }
+
+  .hos-button[data-variant="ghost"]:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-surface-active);
+  }
+
+  .hos-button[data-variant="danger"] {
+    background-color: var(--hos-danger);
+    color: var(--hos-danger-on);
+    box-shadow: var(--hos-shadow-inset-top);
+  }
+
+  .hos-button[data-variant="danger"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-danger-hover);
+  }
+
+  .hos-button[data-variant="danger"]:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--hos-danger-active);
+  }
+
+  /* A link-styled button is still a button: it keeps keyboard activation and
+   * the focus ring, and only sheds the box. */
+  .hos-button[data-variant="link"] {
+    height: auto;
+    padding: 0;
+    background: none;
+    border-color: transparent;
+    color: var(--hos-accent-fg);
+    border-radius: var(--hos-radius-xs);
+  }
+
+  .hos-button[data-variant="link"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

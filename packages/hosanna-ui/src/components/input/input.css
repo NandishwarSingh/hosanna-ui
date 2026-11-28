@@ -1,0 +1,134 @@
+@layer hosanna.components {
+  .hos-input {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-2);
+    width: 100%;
+    min-width: 0;
+
+    height: var(--hos-control-h-md);
+    padding-inline: var(--hos-control-px-md);
+
+    background-color: var(--hos-surface);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    color: var(--hos-fg);
+
+    transition:
+      border-color var(--hos-dur-fast) var(--hos-ease-out),
+      box-shadow var(--hos-dur-fast) var(--hos-ease-out),
+      background-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-input:hover:not([data-disabled]) {
+    border-color: var(--hos-border-strong);
+  }
+
+  /* The ring lives on the wrapper, not the inner <input>, so adornments sit
+   * inside the highlighted box instead of outside it. :focus-within is what
+   * makes that work while real focus is on the input. */
+  .hos-input:focus-within {
+    border-color: var(--hos-accent);
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: 0;
+  }
+
+  .hos-input[data-invalid] {
+    border-color: var(--hos-danger);
+  }
+
+  .hos-input[data-invalid]:focus-within {
+    outline-color: var(--hos-danger);
+  }
+
+  .hos-input[data-disabled] {
+    background-color: var(--hos-bg-sunken);
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .hos-input[data-size="sm"] {
+    height: var(--hos-control-h-sm);
+    padding-inline: var(--hos-control-px-sm);
+    border-radius: var(--hos-radius-sm);
+    gap: var(--hos-space-1-5);
+  }
+
+  .hos-input[data-size="lg"] {
+    height: var(--hos-control-h-lg);
+    padding-inline: var(--hos-control-px-lg);
+  }
+
+  .hos-input__control {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+
+    font-size: var(--hos-text-base);
+    color: inherit;
+  }
+
+  .hos-input[data-size="sm"] .hos-input__control {
+    font-size: var(--hos-text-sm);
+  }
+
+  .hos-input[data-size="lg"] .hos-input__control {
+    font-size: var(--hos-text-md);
+  }
+
+  .hos-input__control::placeholder {
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-input__control:disabled {
+    cursor: not-allowed;
+    /* Safari fades disabled inputs on top of the colour we set. */
+    -webkit-text-fill-color: var(--hos-fg-subtle);
+    opacity: 1;
+  }
+
+  /* Number spinners are near-impossible to style consistently and are a
+   * frequent source of accidental value changes on scroll. */
+  .hos-input__control[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .hos-input__control[type="number"]::-webkit-outer-spin-button,
+  .hos-input__control[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .hos-input__control[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  .hos-input__slot {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    color: var(--hos-fg-subtle);
+    font-size: var(--hos-text-sm);
+  }
+
+  .hos-input__slot > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Buttons inside a slot lose the outer padding so they can sit flush against
+   * the control's edge without a lopsided gap. */
+  .hos-input__slot[data-position="end"]:has(> button) {
+    margin-inline-end: calc(var(--hos-space-1) * -1);
+  }
+
+  .hos-input__slot[data-position="start"]:has(> button) {
+    margin-inline-start: calc(var(--hos-space-1) * -1);
+  }
+}

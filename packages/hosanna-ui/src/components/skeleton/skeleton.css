@@ -1,0 +1,83 @@
+@layer hosanna.components {
+  .hos-skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--hos-skeleton);
+    border-radius: var(--hos-radius-sm);
+  }
+
+  .hos-skeleton[data-variant="text"] {
+    width: 100%;
+    /* Matches the body line box, so a skeleton swapped for real text does not
+     * change the height of the row it sits in. */
+    height: var(--hos-text-base-lh);
+    border-radius: var(--hos-radius-xs);
+  }
+
+  .hos-skeleton[data-variant="circle"] {
+    border-radius: var(--hos-radius-full);
+    aspect-ratio: 1;
+  }
+
+  .hos-skeleton[data-variant="rect"] {
+    width: 100%;
+    height: 100px;
+    border-radius: var(--hos-radius-md);
+  }
+
+  .hos-skeleton__lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-1-5);
+  }
+
+  /* A sweep across a transparent gradient rather than a pulse of the whole
+   * block: it animates only `translate` on a pseudo-element, so a page full of
+   * skeletons costs one composited layer each instead of repainting every box. */
+  .hos-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--hos-skeleton-shine),
+      transparent
+    );
+    translate: -100% 0;
+    animation: hos-skeleton-sweep 1.6s var(--hos-ease-in-out) infinite;
+  }
+
+  .hos-skeleton[data-still]::after {
+    display: none;
+  }
+
+  @keyframes hos-skeleton-sweep {
+    to {
+      translate: 100% 0;
+    }
+  }
+
+  /* A sweep crossing dozens of blocks is exactly the kind of repetitive motion
+   * that triggers vestibular symptoms. Fall back to a slow, gentle opacity
+   * change on the block itself. */
+  @media (prefers-reduced-motion: reduce) {
+    .hos-skeleton::after {
+      display: none;
+    }
+
+    .hos-skeleton {
+      animation: hos-skeleton-fade 2.4s ease-in-out infinite;
+    }
+
+    @keyframes hos-skeleton-fade {
+      0%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.55;
+      }
+    }
+  }
+}

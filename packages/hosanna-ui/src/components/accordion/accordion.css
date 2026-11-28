@@ -1,0 +1,93 @@
+@layer hosanna.components {
+  .hos-accordion {
+    display: flex;
+    flex-direction: column;
+    border-block: var(--hos-border-width) solid var(--hos-border);
+  }
+
+  .hos-accordion__item + .hos-accordion__item {
+    border-top: var(--hos-border-width) solid var(--hos-border);
+  }
+
+  .hos-accordion__heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  .hos-accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hos-space-3);
+    width: 100%;
+
+    padding-block: var(--hos-space-3);
+
+    font-size: var(--hos-text-base);
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-fg);
+    text-align: start;
+    cursor: pointer;
+
+    transition: color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-accordion__trigger:hover {
+    color: var(--hos-accent-fg);
+  }
+
+  .hos-accordion__trigger:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: -2px;
+    border-radius: var(--hos-radius-sm);
+  }
+
+  .hos-accordion__item[data-disabled] .hos-accordion__trigger {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .hos-accordion__chevron {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--hos-fg-subtle);
+    transition: rotate var(--hos-dur-base) var(--hos-ease-out);
+  }
+
+  .hos-accordion__item[data-state="open"] .hos-accordion__chevron {
+    rotate: 180deg;
+  }
+
+  /* Height animation without measuring anything in JS.
+   *
+   * A grid row of `0fr` collapses to zero and `1fr` expands to exactly the
+   * content's natural height — and unlike max-height, the transition is
+   * interpolable in both directions with no arbitrary magic number that
+   * silently clips tall content. */
+  .hos-accordion__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--hos-dur-base) var(--hos-ease-out);
+  }
+
+  .hos-accordion__content[data-state="open"] {
+    grid-template-rows: 1fr;
+  }
+
+  .hos-accordion__content-inner {
+    /* Required: a grid item does not shrink below min-content without it, so
+     * the 0fr row would never actually reach zero. */
+    overflow: hidden;
+    min-height: 0;
+
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-accordion__content[data-state="open"] .hos-accordion__content-inner {
+    padding-block-end: var(--hos-space-4);
+  }
+}

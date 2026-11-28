@@ -1,0 +1,129 @@
+@layer hosanna.components {
+  .hos-checkbox {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--hos-space-2);
+    --hos-checkbox-size: 16px;
+  }
+
+  .hos-checkbox[data-size="sm"] {
+    --hos-checkbox-size: 14px;
+  }
+
+  .hos-checkbox__control {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    /* Optically centre the box against the first line of label text. */
+    margin-top: calc((var(--hos-text-base-lh) - var(--hos-checkbox-size)) / 2);
+  }
+
+  /* The native input stays on top of the drawn box at full size, so it keeps
+   * the click target, the focus ring anchor and every native behaviour —
+   * `opacity: 0` rather than display:none, which would make it unfocusable. */
+  .hos-checkbox__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .hos-checkbox__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .hos-checkbox__box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hos-checkbox-size);
+    height: var(--hos-checkbox-size);
+
+    background-color: var(--hos-surface);
+    border: var(--hos-border-width) solid var(--hos-border-strong);
+    border-radius: var(--hos-radius-xs);
+    color: var(--hos-fg-on-accent);
+
+    transition:
+      background-color var(--hos-dur-fast) var(--hos-ease-out),
+      border-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-checkbox__input:hover:not(:disabled) + .hos-checkbox__box {
+    border-color: var(--hos-accent);
+  }
+
+  .hos-checkbox__input:focus-visible + .hos-checkbox__box {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  .hos-checkbox__input:checked + .hos-checkbox__box,
+  .hos-checkbox__input:indeterminate + .hos-checkbox__box {
+    background-color: var(--hos-accent);
+    border-color: var(--hos-accent);
+  }
+
+  .hos-checkbox[data-invalid] .hos-checkbox__box {
+    border-color: var(--hos-danger);
+  }
+
+  .hos-checkbox__input:disabled + .hos-checkbox__box {
+    opacity: 0.5;
+  }
+
+  .hos-checkbox__mark {
+    width: 100%;
+    height: 100%;
+    /* The tick is drawn by stroking a path; animating the dash offset makes it
+     * appear to be written rather than just fading in. */
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    opacity: 0;
+    transition:
+      stroke-dashoffset var(--hos-dur-base) var(--hos-ease-out),
+      opacity var(--hos-dur-instant) linear;
+  }
+
+  .hos-checkbox__input:checked + .hos-checkbox__box .hos-checkbox__mark,
+  .hos-checkbox__input:indeterminate + .hos-checkbox__box .hos-checkbox__mark {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .hos-checkbox__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-0-5);
+    min-width: 0;
+  }
+
+  .hos-checkbox__label {
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    color: var(--hos-fg);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .hos-checkbox[data-size="sm"] .hos-checkbox__label {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+  }
+
+  .hos-checkbox__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-checkbox[data-disabled] .hos-checkbox__label,
+  .hos-checkbox[data-disabled] .hos-checkbox__description {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+}

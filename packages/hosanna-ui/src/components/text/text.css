@@ -1,0 +1,109 @@
+@layer hosanna.components {
+  .hos-text {
+    color: var(--hos-fg);
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    min-width: 0;
+  }
+
+  /* Each size sets its own line-height — pairing them is a typographic
+   * decision, not something a caller should have to get right. */
+  /* Display steps — the marketing layer. See tokens.css. */
+  .hos-text[data-size="display-sm"] {
+    font-size: var(--hos-display-sm);
+    line-height: var(--hos-display-sm-lh);
+    letter-spacing: var(--hos-display-tracking);
+    text-wrap: balance;
+  }
+  .hos-text[data-size="display-md"] {
+    font-size: var(--hos-display-md);
+    line-height: var(--hos-display-md-lh);
+    letter-spacing: var(--hos-display-tracking);
+    text-wrap: balance;
+  }
+  .hos-text[data-size="display-lg"] {
+    font-size: var(--hos-display-lg);
+    line-height: var(--hos-display-lg-lh);
+    letter-spacing: var(--hos-display-tracking-tight);
+    text-wrap: balance;
+  }
+  .hos-text[data-size="display-xl"] {
+    font-size: var(--hos-display-xl);
+    line-height: var(--hos-display-xl-lh);
+    letter-spacing: var(--hos-display-tracking-tight);
+    text-wrap: balance;
+  }
+
+  .hos-text[data-size="2xs"] {
+    font-size: var(--hos-text-2xs);
+    line-height: var(--hos-text-2xs-lh);
+  }
+  .hos-text[data-size="xs"] {
+    font-size: var(--hos-text-xs);
+    line-height: var(--hos-text-xs-lh);
+  }
+  .hos-text[data-size="sm"] {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+  }
+  .hos-text[data-size="base"] {
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+  }
+  .hos-text[data-size="md"] {
+    font-size: var(--hos-text-md);
+    line-height: var(--hos-text-md-lh);
+  }
+  .hos-text[data-size="lg"] {
+    font-size: var(--hos-text-lg);
+    line-height: var(--hos-text-lg-lh);
+  }
+  .hos-text[data-size="xl"] {
+    font-size: var(--hos-text-xl);
+    line-height: var(--hos-text-xl-lh);
+    letter-spacing: var(--hos-tracking-tight);
+  }
+  .hos-text[data-size="2xl"] {
+    font-size: var(--hos-text-2xl);
+    line-height: var(--hos-text-2xl-lh);
+    letter-spacing: var(--hos-tracking-tight);
+  }
+  .hos-text[data-size="3xl"] {
+    font-size: var(--hos-text-3xl);
+    line-height: var(--hos-text-3xl-lh);
+    letter-spacing: var(--hos-tracking-tight);
+  }
+
+  .hos-text[data-tone="muted"] {
+    color: var(--hos-fg-muted);
+  }
+  .hos-text[data-tone="subtle"] {
+    color: var(--hos-fg-subtle);
+  }
+  .hos-text[data-tone="accent"] {
+    color: var(--hos-accent-fg);
+  }
+  .hos-text[data-tone="danger"] {
+    color: var(--hos-danger-fg);
+  }
+  .hos-text[data-tone="success"] {
+    color: var(--hos-success-fg);
+  }
+  .hos-text[data-tone="warning"] {
+    color: var(--hos-warning-fg);
+  }
+
+  .hos-text[data-weight="normal"] {
+    font-weight: var(--hos-weight-normal);
+  }
+  .hos-text[data-weight="medium"] {
+    font-weight: var(--hos-weight-medium);
+  }
+  .hos-text[data-weight="semibold"] {
+    font-weight: var(--hos-weight-semibold);
+  }
+
+  .hos-heading {
+    text-wrap: balance;
+  }
+}

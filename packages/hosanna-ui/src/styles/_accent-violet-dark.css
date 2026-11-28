@@ -1,0 +1,16 @@
+/* Declaration-only partial — spliced into a selector by the CSS build.
+ * Do not add selectors here. */
+
+--hos-accent: #a78bfa;
+--hos-accent-hover: #c4b5fd;
+--hos-accent-active: #8b5cf6;
+--hos-accent-subtle: #241c3a;
+--hos-accent-fg: #c4b5fd;
+
+--hos-fg-on-accent: #1b1033;
+--hos-border-accent: rgb(167 139 250 / 0.45);
+--hos-ring: #a78bfa;
+
+/* Row and option selection is an accent surface, so it follows the accent
+ * rather than staying blue while everything around it changes. */
+--hos-surface-selected: #241c3a;

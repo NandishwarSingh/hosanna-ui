@@ -1,0 +1,126 @@
+@layer hosanna.components {
+  .hos-radio-group {
+    display: flex;
+    gap: var(--hos-space-2);
+  }
+
+  .hos-radio-group[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  .hos-radio-group[data-orientation="horizontal"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--hos-space-4);
+  }
+
+  .hos-radio {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--hos-space-2);
+    --hos-radio-size: 16px;
+  }
+
+  .hos-radio[data-size="sm"] {
+    --hos-radio-size: 14px;
+  }
+
+  .hos-radio__control {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    width: var(--hos-radio-size);
+    height: var(--hos-radio-size);
+    margin-top: calc((var(--hos-text-base-lh) - var(--hos-radio-size)) / 2);
+
+    background-color: var(--hos-surface);
+    border: var(--hos-border-width) solid var(--hos-border-strong);
+    border-radius: var(--hos-radius-full);
+
+    transition: border-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-radio__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .hos-radio__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .hos-radio__dot {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: calc(var(--hos-radio-size) / 2);
+    height: calc(var(--hos-radio-size) / 2);
+    border-radius: var(--hos-radius-full);
+    background-color: var(--hos-accent);
+
+    /* Scaling from zero rather than fading keeps the dot crisp at every step —
+     * a fading 8px circle spends most of the transition looking like a smudge. */
+    scale: 0;
+    transition: scale var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-radio__input:checked ~ .hos-radio__dot {
+    scale: 1;
+  }
+
+  .hos-radio__control:has(.hos-radio__input:hover:not(:disabled)),
+  .hos-radio__control:has(.hos-radio__input:checked) {
+    border-color: var(--hos-accent);
+  }
+
+  .hos-radio__control:has(.hos-radio__input:focus-visible) {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  .hos-radio[data-invalid] .hos-radio__control {
+    border-color: var(--hos-danger);
+  }
+
+  .hos-radio[data-disabled] .hos-radio__control {
+    opacity: 0.5;
+  }
+
+  .hos-radio__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-0-5);
+    min-width: 0;
+  }
+
+  .hos-radio__label {
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    color: var(--hos-fg);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .hos-radio[data-size="sm"] .hos-radio__label {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+  }
+
+  .hos-radio__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-radio[data-disabled] .hos-radio__label,
+  .hos-radio[data-disabled] .hos-radio__description {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+}

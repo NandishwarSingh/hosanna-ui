@@ -1,0 +1,130 @@
+@layer hosanna.components {
+  .hos-menu {
+    position: fixed;
+    z-index: var(--hos-z-popover);
+
+    min-width: 180px;
+    max-width: min(92vw, 320px);
+    max-height: var(--hos-available-height, 400px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: var(--hos-space-1);
+
+    background-color: var(--hos-surface-overlay);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    box-shadow: var(--hos-shadow-lg);
+
+    outline: none;
+    transform-origin: var(--hos-transform-origin, center top);
+  }
+
+  .hos-menu[data-state="open"] {
+    animation: hos-pop-in var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-menu[data-state="closed"] {
+    animation: hos-pop-out var(--hos-dur-instant) var(--hos-ease-in) forwards;
+  }
+
+  .hos-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-2);
+
+    padding: var(--hos-space-1-5) var(--hos-space-2);
+    border-radius: var(--hos-radius-sm);
+
+    font-size: var(--hos-text-base);
+    color: var(--hos-fg);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    transition: background-color var(--hos-dur-instant) var(--hos-ease-out);
+  }
+
+  /* Focus alone draws the highlight; the pointer gets one by *taking* focus
+   * (`focusOnHover` in the roving-focus hook). Lighting `:hover` as well would
+   * put two rows up at once the moment the two diverge — hover following the
+   * cursor, focus staying on the row the arrows left behind. */
+  .hos-menu__item:focus {
+    background-color: var(--hos-surface-hover);
+  }
+
+  .hos-menu__item[data-destructive] {
+    color: var(--hos-danger-fg);
+  }
+
+  .hos-menu__item[data-destructive]:focus {
+    background-color: var(--hos-danger-subtle);
+  }
+
+  .hos-menu__item[data-disabled] {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .hos-menu__item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-menu__item-icon > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hos-menu__item[data-destructive] .hos-menu__item-icon {
+    color: currentColor;
+  }
+
+  .hos-menu__item-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hos-menu__item-shortcut {
+    flex: none;
+    margin-inline-start: var(--hos-space-4);
+    color: var(--hos-fg-subtle);
+    font-size: var(--hos-text-xs);
+  }
+
+  /* The tick keeps its slot at all times so toggling one item does not shift
+   * the labels of every other row in the menu. */
+  .hos-menu__check {
+    opacity: 0;
+    color: var(--hos-accent-fg);
+  }
+
+  .hos-menu__check[data-checked] {
+    opacity: 1;
+  }
+
+  .hos-menu__label {
+    padding: var(--hos-space-1-5) var(--hos-space-2) var(--hos-space-1);
+    font-size: var(--hos-text-xs);
+    font-weight: var(--hos-weight-medium);
+    letter-spacing: var(--hos-tracking-wide);
+    text-transform: uppercase;
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-menu__separator {
+    height: 1px;
+    /* Negative inline margin makes the rule span the menu's full width,
+     * through its padding, rather than floating inside it. */
+    margin: var(--hos-space-1) calc(var(--hos-space-1) * -1);
+    background-color: var(--hos-border-subtle);
+  }
+}

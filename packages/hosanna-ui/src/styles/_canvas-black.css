@@ -1,0 +1,15 @@
+/* Declaration-only partial — spliced into a selector by the CSS build.
+ * Do not add selectors here.
+ *
+ * The pitch-black ground used for landing and other non-app pages. Only the
+ * surface ramp changes; ink, accent and shadows stay as the dark theme sets
+ * them. */
+--hos-bg: #000000;
+--hos-bg-sunken: #070708;
+--hos-surface: #0e0e10;
+--hos-surface-raised: #0e0e10;
+--hos-surface-overlay: #0e0e10;
+--hos-border: #1e1e22;
+--hos-border-subtle: #17171a;
+--hos-border-strong: #2c2c31;
+--hos-ring-offset-color: #000000;

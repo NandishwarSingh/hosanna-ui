@@ -1,0 +1,90 @@
+@layer hosanna.components {
+  .hos-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-3);
+    padding-block: var(--hos-space-5);
+    min-width: 0;
+  }
+
+  .hos-page-header[data-sticky] {
+    position: sticky;
+    top: 0;
+    z-index: var(--hos-z-sticky);
+    background-color: var(--hos-bg);
+    border-bottom: var(--hos-border-width) solid var(--hos-border);
+    padding-block: var(--hos-space-4);
+  }
+
+  .hos-page-header__main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--hos-space-4);
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .hos-page-header__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-1);
+    /* Without this the title's text refuses to wrap and pushes the actions off
+     * the end of the row. */
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+
+  .hos-page-header__title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-2-5);
+    min-width: 0;
+  }
+
+  .hos-page-header__title {
+    font-size: var(--hos-text-2xl);
+    line-height: var(--hos-text-2xl-lh);
+    font-weight: var(--hos-weight-semibold);
+    letter-spacing: var(--hos-tracking-tight);
+    color: var(--hos-fg);
+    text-wrap: balance;
+    min-width: 0;
+  }
+
+  .hos-page-header__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-1-5);
+    flex: none;
+  }
+
+  .hos-page-header__description {
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    color: var(--hos-fg-muted);
+    /* Long-form description stays readable rather than running the full width
+     * of a wide screen. */
+    max-width: 68ch;
+    text-wrap: pretty;
+  }
+
+  .hos-page-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-2);
+    flex: none;
+    /* Actions come last in the DOM for reading order but should sit at the top
+     * of the row visually, level with the title. */
+    align-self: flex-start;
+  }
+
+  .hos-page-header__footer {
+    margin-block-start: var(--hos-space-1);
+    min-width: 0;
+  }
+
+  .hos-page-header[data-sticky] .hos-page-header__footer {
+    margin-block-end: calc(var(--hos-space-4) * -1);
+  }
+}

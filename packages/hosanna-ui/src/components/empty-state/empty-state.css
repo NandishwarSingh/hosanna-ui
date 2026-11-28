@@ -1,0 +1,96 @@
+@layer hosanna.components {
+  .hos-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hos-space-4);
+
+    padding: var(--hos-space-12) var(--hos-space-6);
+    text-align: center;
+  }
+
+  .hos-empty-state[data-size="sm"] {
+    padding: var(--hos-space-6) var(--hos-space-4);
+    gap: var(--hos-space-3);
+  }
+
+  .hos-empty-state__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+
+    color: var(--hos-fg-subtle);
+    background-color: var(--hos-surface-raised);
+    border-radius: var(--hos-radius-full);
+  }
+
+  .hos-empty-state__icon > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .hos-empty-state[data-size="sm"] .hos-empty-state__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hos-empty-state__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-1);
+    /* Centre-aligned prose becomes hard to read past a couple of lines. */
+    max-width: 46ch;
+  }
+
+  .hos-empty-state__title {
+    font-size: var(--hos-text-md);
+    line-height: var(--hos-text-md-lh);
+    font-weight: var(--hos-weight-semibold);
+    color: var(--hos-fg);
+    text-wrap: balance;
+  }
+
+  .hos-empty-state[data-size="sm"] .hos-empty-state__title {
+    font-size: var(--hos-text-base);
+  }
+
+  .hos-empty-state__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+    text-wrap: pretty;
+  }
+
+  .hos-empty-state__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-2);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hos-error-state .hos-empty-state__icon {
+    color: var(--hos-danger-fg);
+    background-color: var(--hos-danger-subtle);
+  }
+
+  .hos-error-state__detail {
+    display: inline-block;
+    padding: var(--hos-space-1) var(--hos-space-2);
+
+    font-family: var(--hos-font-mono);
+    font-size: var(--hos-text-xs);
+    color: var(--hos-fg-subtle);
+
+    background-color: var(--hos-bg-sunken);
+    border: var(--hos-border-width) solid var(--hos-border-subtle);
+    border-radius: var(--hos-radius-sm);
+    /* Long ids must wrap rather than widening the whole empty state. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+}

@@ -1,0 +1,47 @@
+@layer hosanna.components {
+  .hos-separator {
+    flex: none;
+    background-color: var(--hos-border);
+  }
+
+  .hos-separator[data-orientation="horizontal"] {
+    width: 100%;
+    height: 1px;
+  }
+
+  .hos-separator[data-orientation="vertical"] {
+    width: 1px;
+    /* Fills the height of a flex row without needing an explicit height. */
+    align-self: stretch;
+    min-height: 1em;
+  }
+
+  /* A labelled separator becomes a flex row whose two ::before/::after rules
+   * absorb the leftover space, so the label sits centred with a line either
+   * side and no fixed widths anywhere. */
+  .hos-separator[data-labelled] {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-3);
+    background-color: transparent;
+    height: auto;
+  }
+
+  .hos-separator[data-labelled]::before,
+  .hos-separator[data-labelled]::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background-color: var(--hos-border);
+  }
+
+  .hos-separator__label {
+    flex: none;
+    font-size: var(--hos-text-xs);
+    font-weight: var(--hos-weight-medium);
+    letter-spacing: var(--hos-tracking-wide);
+    text-transform: uppercase;
+    color: var(--hos-fg-subtle);
+    white-space: nowrap;
+  }
+}

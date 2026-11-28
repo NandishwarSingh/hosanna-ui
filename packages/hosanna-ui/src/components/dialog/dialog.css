@@ -1,0 +1,165 @@
+@layer hosanna.components {
+  .hos-dialog__layer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--hos-z-dialog);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--hos-space-4);
+    /* On a short viewport the dialog scrolls within the layer rather than
+     * being clipped at the top — the usual failure mode of a centred modal. */
+    overflow-y: auto;
+  }
+
+  .hos-dialog__backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--hos-backdrop);
+    /* No blur: a frosted backdrop costs a full-screen repaint every frame and
+     * makes the text behind it harder to read, not easier to ignore. */
+  }
+
+  .hos-dialog__backdrop[data-state="open"] {
+    animation: hos-fade-in var(--hos-dur-base) var(--hos-ease-out);
+  }
+
+  .hos-dialog__backdrop[data-state="closed"] {
+    animation: hos-fade-out var(--hos-dur-fast) var(--hos-ease-in) forwards;
+  }
+
+  .hos-dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* Own stacking context above the backdrop within the layer. */
+    z-index: 1;
+
+    width: 100%;
+    max-width: var(--hos-dialog-width, 480px);
+    max-height: calc(100dvh - var(--hos-space-8));
+
+    background-color: var(--hos-surface-overlay);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-lg);
+    box-shadow: var(--hos-shadow-lg);
+
+    outline: none;
+  }
+
+  .hos-dialog[data-size="sm"] {
+    --hos-dialog-width: 400px;
+  }
+  .hos-dialog[data-size="md"] {
+    --hos-dialog-width: 520px;
+  }
+  .hos-dialog[data-size="lg"] {
+    --hos-dialog-width: 680px;
+  }
+  .hos-dialog[data-size="xl"] {
+    --hos-dialog-width: 880px;
+  }
+
+  .hos-dialog[data-state="open"] {
+    animation: hos-dialog-in var(--hos-dur-base) var(--hos-ease-out);
+  }
+
+  .hos-dialog[data-state="closed"] {
+    animation: hos-dialog-out var(--hos-dur-fast) var(--hos-ease-in) forwards;
+  }
+
+  .hos-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--hos-space-4);
+    padding: var(--hos-space-4) var(--hos-space-5);
+    flex: none;
+  }
+
+  .hos-dialog__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-1);
+    min-width: 0;
+  }
+
+  .hos-dialog__title {
+    font-size: var(--hos-text-lg);
+    line-height: var(--hos-text-lg-lh);
+    font-weight: var(--hos-weight-semibold);
+    letter-spacing: var(--hos-tracking-tight);
+    color: var(--hos-fg);
+    text-wrap: balance;
+  }
+
+  .hos-dialog__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+    text-wrap: pretty;
+  }
+
+  .hos-dialog__close {
+    flex: none;
+    /* Pulled towards the corner so its optical edge lines up with the padding
+     * rather than its (larger) hit area. */
+    margin: calc(var(--hos-space-1) * -1) calc(var(--hos-space-2) * -1) 0 0;
+  }
+
+  .hos-dialog__body {
+    padding: 0 var(--hos-space-5) var(--hos-space-5);
+    /* The body is the only part that scrolls; header and footer stay put. */
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--hos-space-2);
+    flex: none;
+
+    padding: var(--hos-space-3) var(--hos-space-5);
+    border-top: var(--hos-border-width) solid var(--hos-border-subtle);
+    background-color: var(--hos-bg-sunken);
+    border-radius: 0 0 calc(var(--hos-radius-lg) - 1px) calc(var(--hos-radius-lg) - 1px);
+  }
+
+  /* On a phone the dialog fills the width and sits against the bottom edge,
+   * where a thumb can actually reach the buttons. */
+  @media (max-width: 480px) {
+    .hos-dialog__layer {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    .hos-dialog {
+      max-width: none;
+      max-height: 90dvh;
+      border-radius: var(--hos-radius-xl) var(--hos-radius-xl) 0 0;
+      border-bottom: none;
+    }
+
+    .hos-dialog[data-state="open"] {
+      animation: hos-slide-in-bottom var(--hos-dur-base) var(--hos-ease-out);
+    }
+
+    .hos-dialog[data-state="closed"] {
+      animation: hos-slide-out-bottom var(--hos-dur-fast) var(--hos-ease-in) forwards;
+    }
+
+    .hos-dialog__footer {
+      border-radius: 0;
+      /* Clear the home indicator on iOS. */
+      padding-bottom: max(var(--hos-space-3), env(safe-area-inset-bottom));
+    }
+  }
+}

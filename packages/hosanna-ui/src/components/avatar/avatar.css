@@ -1,0 +1,146 @@
+@layer hosanna.components {
+  .hos-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+
+    width: var(--hos-avatar-size, 32px);
+    height: var(--hos-avatar-size, 32px);
+
+    background-color: var(--hos-surface-raised);
+    color: var(--hos-fg-muted);
+    border-radius: var(--hos-radius-full);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .hos-avatar[data-size="xs"] {
+    --hos-avatar-size: 20px;
+    font-size: var(--hos-text-2xs);
+  }
+  .hos-avatar[data-size="sm"] {
+    --hos-avatar-size: 24px;
+    font-size: var(--hos-text-2xs);
+  }
+  .hos-avatar[data-size="md"] {
+    --hos-avatar-size: 32px;
+    font-size: var(--hos-text-xs);
+  }
+  .hos-avatar[data-size="lg"] {
+    --hos-avatar-size: 40px;
+    font-size: var(--hos-text-sm);
+  }
+  .hos-avatar[data-size="xl"] {
+    --hos-avatar-size: 56px;
+    font-size: var(--hos-text-md);
+  }
+
+  .hos-avatar[data-shape="square"] {
+    border-radius: var(--hos-radius-md);
+  }
+
+  .hos-avatar__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hos-avatar__fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    font-weight: var(--hos-weight-medium);
+    letter-spacing: var(--hos-tracking-wide);
+    /* Initials read better very slightly indented from centre when letter
+     * spacing is applied to the last glyph too. */
+    text-indent: 0.02em;
+  }
+
+  .hos-avatar__icon {
+    width: 60%;
+    height: 60%;
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-avatar__status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 30%;
+    height: 30%;
+    min-width: 7px;
+    min-height: 7px;
+
+    border-radius: var(--hos-radius-full);
+    /* Ring in the page background so the dot stays readable against any
+     * avatar image behind it. */
+    box-shadow: 0 0 0 2px var(--hos-bg);
+  }
+
+  .hos-avatar__status[data-status="online"] {
+    background-color: var(--hos-success);
+  }
+  .hos-avatar__status[data-status="offline"] {
+    background-color: var(--hos-fg-subtle);
+  }
+  .hos-avatar__status[data-status="busy"] {
+    background-color: var(--hos-danger);
+  }
+  .hos-avatar__status[data-status="away"] {
+    background-color: var(--hos-warning);
+  }
+
+  /* --- group --------------------------------------------------------------- */
+
+  .hos-avatar-group {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Each avatar overlaps the previous one and carries a ring in the page
+   * colour, which is what separates them visually while they overlap. */
+  .hos-avatar-group__item + .hos-avatar-group__item {
+    margin-inline-start: -8px;
+  }
+
+  .hos-avatar-group[data-size="xs"] .hos-avatar-group__item + .hos-avatar-group__item,
+  .hos-avatar-group[data-size="sm"] .hos-avatar-group__item + .hos-avatar-group__item {
+    margin-inline-start: -6px;
+  }
+
+  .hos-avatar-group[data-size="xl"] .hos-avatar-group__item + .hos-avatar-group__item {
+    margin-inline-start: -12px;
+  }
+
+  .hos-avatar-group__item .hos-avatar {
+    box-shadow: 0 0 0 2px var(--hos-bg);
+  }
+
+  /* Later siblings sit on top by default; reversing it means the first avatar
+   * overlaps the second, which reads as a queue rather than a pile. */
+  .hos-avatar-group__item {
+    position: relative;
+  }
+
+  .hos-avatar-group__item:nth-child(1) {
+    z-index: 5;
+  }
+  .hos-avatar-group__item:nth-child(2) {
+    z-index: 4;
+  }
+  .hos-avatar-group__item:nth-child(3) {
+    z-index: 3;
+  }
+  .hos-avatar-group__item:nth-child(4) {
+    z-index: 2;
+  }
+  .hos-avatar-group__item:nth-child(n + 5) {
+    z-index: 1;
+  }
+}

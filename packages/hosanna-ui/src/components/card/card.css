@@ -1,0 +1,87 @@
+@layer hosanna.components {
+  .hos-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    background-color: var(--hos-surface);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-lg);
+    color: var(--hos-fg);
+
+    /* Clips a header background or a full-bleed image to the rounded corner
+     * without each child needing to know the radius. */
+    overflow: hidden;
+  }
+
+  .hos-card[data-variant="raised"] {
+    border-color: var(--hos-border-subtle);
+    box-shadow: var(--hos-shadow-md);
+  }
+
+  .hos-card[data-variant="ghost"] {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .hos-card[data-interactive] {
+    cursor: pointer;
+    text-align: start;
+    transition:
+      border-color var(--hos-dur-fast) var(--hos-ease-out),
+      background-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-card[data-interactive]:hover {
+    border-color: var(--hos-border-strong);
+    background-color: var(--hos-surface-raised);
+  }
+
+  .hos-card[data-interactive]:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  .hos-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-1);
+    padding: var(--hos-space-4);
+  }
+
+  /* Collapse the doubled gap when a header is followed directly by a body. */
+  .hos-card__header + .hos-card__body {
+    padding-top: 0;
+  }
+
+  .hos-card__title {
+    font-size: var(--hos-text-md);
+    line-height: var(--hos-text-md-lh);
+    font-weight: var(--hos-weight-semibold);
+    letter-spacing: var(--hos-tracking-tight);
+    color: var(--hos-fg);
+  }
+
+  .hos-card__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-card__body {
+    flex: 1 1 auto;
+    padding: var(--hos-space-4);
+    min-width: 0;
+  }
+
+  .hos-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--hos-space-2);
+
+    padding: var(--hos-space-3) var(--hos-space-4);
+    border-top: var(--hos-border-width) solid var(--hos-border-subtle);
+    background-color: var(--hos-bg-sunken);
+  }
+}

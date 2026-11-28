@@ -1,0 +1,20 @@
+@layer hosanna.components {
+  .hos-grid {
+    display: grid;
+    grid-template-columns: var(--hos-grid-template, repeat(1, minmax(0, 1fr)));
+    gap: var(--hos-grid-gap, var(--hos-space-4));
+    row-gap: var(--hos-grid-row-gap, var(--hos-grid-gap, var(--hos-space-4)));
+    column-gap: var(
+      --hos-grid-column-gap,
+      var(--hos-grid-gap, var(--hos-space-4))
+    );
+    align-items: var(--hos-grid-align, stretch);
+    min-width: 0;
+  }
+
+  /* Grid items inherit `min-width: auto`, so a wide child (a table, a long
+   * unbroken string) stretches its track past the container. */
+  .hos-grid > * {
+    min-width: 0;
+  }
+}

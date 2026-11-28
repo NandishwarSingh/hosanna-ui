@@ -1,0 +1,50 @@
+@layer hosanna.components {
+  /* Square rather than pill-shaped: width is locked to the control height so a
+   * row of icon buttons lines up on a grid regardless of density.
+   *
+   * Doubled class on purpose. `.hos-button[data-size="sm"]` sets the horizontal
+   * padding a *text* button needs, and at one class this rule lost to it — the
+   * content box collapsed to 6px around a 14px icon, and `.hos-button__label`,
+   * which clips so long labels ellipsise, cut the icon in half. Every sm and lg
+   * icon button rendered as a fragment of its glyph; at md the two rules tied
+   * and source order happened to save it. */
+  .hos-button.hos-icon-button {
+    width: var(--hos-icon-button-md);
+    padding-inline: 0;
+  }
+
+  /* Nothing here to ellipsise, and clipping is what turned the bug above into
+   * an invisible control rather than a cramped one. */
+  .hos-icon-button .hos-button__label {
+    overflow: visible;
+  }
+
+  .hos-button.hos-icon-button[data-size="sm"] {
+    width: var(--hos-icon-button-sm);
+  }
+
+  .hos-button.hos-icon-button[data-size="lg"] {
+    width: var(--hos-icon-button-lg);
+  }
+
+  .hos-icon-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hos-icon-button__icon > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hos-icon-button[data-size="sm"] .hos-icon-button__icon > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hos-icon-button[data-size="lg"] .hos-icon-button__icon > svg {
+    width: 18px;
+    height: 18px;
+  }
+}

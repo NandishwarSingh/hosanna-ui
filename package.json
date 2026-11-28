@@ -1,0 +1,14 @@
+{
+  "name": "hosanna-ui-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.8.0",
+  "scripts": {
+    "build": "pnpm --filter hosanna-ui build",
+    "dev": "pnpm --filter hosanna-ui dev",
+    "typecheck": "pnpm -r typecheck",
+    "docs": "pnpm --filter hosanna-ui-docs dev",
+    "docs:build": "pnpm --filter hosanna-ui build && pnpm --filter hosanna-ui-docs build",
+    "release": "pnpm --filter hosanna-ui build && pnpm --filter hosanna-ui publish --access public"
+  }
+}

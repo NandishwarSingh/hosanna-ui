@@ -1,0 +1,134 @@
+@layer hosanna.components {
+  .hos-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hos-space-1);
+    flex: none;
+
+    height: 20px;
+    padding-inline: var(--hos-space-1-5);
+
+    font-size: var(--hos-text-xs);
+    line-height: 1;
+    font-weight: var(--hos-weight-medium);
+    white-space: nowrap;
+
+    border: var(--hos-border-width) solid transparent;
+    border-radius: var(--hos-radius-sm);
+
+    /* Set per tone below, then read by every part of the badge — one
+     * declaration point instead of three rules per tone per variant. */
+    --hos-badge-fg: var(--hos-fg-muted);
+    --hos-badge-bg: var(--hos-surface-active);
+    --hos-badge-solid: var(--hos-fg-subtle);
+    --hos-badge-on-solid: var(--hos-bg);
+  }
+
+  .hos-badge[data-size="sm"] {
+    height: 17px;
+    font-size: var(--hos-text-2xs);
+    padding-inline: var(--hos-space-1);
+  }
+
+  .hos-badge[data-tone="accent"] {
+    --hos-badge-fg: var(--hos-accent-fg);
+    --hos-badge-bg: var(--hos-accent-subtle);
+    --hos-badge-solid: var(--hos-accent);
+    --hos-badge-on-solid: var(--hos-fg-on-accent);
+  }
+
+  .hos-badge[data-tone="success"] {
+    --hos-badge-fg: var(--hos-success-fg);
+    --hos-badge-bg: var(--hos-success-subtle);
+    --hos-badge-solid: var(--hos-success);
+    --hos-badge-on-solid: var(--hos-success-on);
+  }
+
+  .hos-badge[data-tone="warning"] {
+    --hos-badge-fg: var(--hos-warning-fg);
+    --hos-badge-bg: var(--hos-warning-subtle);
+    --hos-badge-solid: var(--hos-warning);
+    --hos-badge-on-solid: var(--hos-warning-on);
+  }
+
+  .hos-badge[data-tone="danger"] {
+    --hos-badge-fg: var(--hos-danger-fg);
+    --hos-badge-bg: var(--hos-danger-subtle);
+    --hos-badge-solid: var(--hos-danger);
+    --hos-badge-on-solid: var(--hos-danger-on);
+  }
+
+  .hos-badge[data-tone="info"] {
+    --hos-badge-fg: var(--hos-info-fg);
+    --hos-badge-bg: var(--hos-info-subtle);
+    --hos-badge-solid: var(--hos-info);
+    --hos-badge-on-solid: var(--hos-info-on);
+  }
+
+  .hos-badge[data-variant="subtle"] {
+    background-color: var(--hos-badge-bg);
+    color: var(--hos-badge-fg);
+  }
+
+  .hos-badge[data-variant="solid"] {
+    background-color: var(--hos-badge-solid);
+    color: var(--hos-badge-on-solid);
+  }
+
+  .hos-badge[data-variant="outline"] {
+    border-color: var(--hos-badge-fg);
+    color: var(--hos-badge-fg);
+    background-color: transparent;
+  }
+
+  .hos-badge__dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: var(--hos-radius-full);
+    background-color: var(--hos-badge-solid);
+  }
+
+  .hos-badge[data-variant="solid"] .hos-badge__dot {
+    background-color: currentColor;
+  }
+
+  .hos-badge__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hos-badge__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex: none;
+    /* Pull into the badge's own padding so the hit area reaches the edge. */
+    margin-inline-end: -2px;
+
+    border-radius: var(--hos-radius-xs);
+    color: inherit;
+    opacity: 0.65;
+    cursor: pointer;
+
+    transition: opacity var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-badge__remove:hover {
+    opacity: 1;
+    background-color: var(--hos-surface-active);
+  }
+
+  .hos-badge__remove:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: 1px;
+    opacity: 1;
+  }
+
+  .hos-badge__remove > svg {
+    width: 10px;
+    height: 10px;
+  }
+}

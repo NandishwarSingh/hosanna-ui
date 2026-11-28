@@ -1,0 +1,86 @@
+@layer hosanna.components {
+  .hos-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-1);
+    min-width: 0;
+  }
+
+  .hos-toolbar[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hos-toolbar[data-variant="bordered"] {
+    padding: var(--hos-space-1);
+    background-color: var(--hos-surface);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+  }
+
+  .hos-toolbar__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hos-space-1-5);
+    flex: none;
+
+    height: var(--hos-control-h-sm);
+    min-width: var(--hos-control-h-sm);
+    padding-inline: var(--hos-space-2);
+
+    font-size: var(--hos-text-sm);
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-fg-muted);
+    border-radius: var(--hos-radius-sm);
+    cursor: pointer;
+
+    transition:
+      background-color var(--hos-dur-fast) var(--hos-ease-out),
+      color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-toolbar__button > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hos-toolbar__button:hover:not([data-disabled]) {
+    background-color: var(--hos-surface-hover);
+    color: var(--hos-fg);
+  }
+
+  .hos-toolbar__button:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: -1px;
+  }
+
+  .hos-toolbar__button[data-pressed] {
+    background-color: var(--hos-accent-subtle);
+    color: var(--hos-accent-fg);
+  }
+
+  .hos-toolbar__button[data-disabled] {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .hos-toolbar__separator {
+    flex: none;
+    width: 1px;
+    align-self: stretch;
+    margin-inline: var(--hos-space-1);
+    background-color: var(--hos-border);
+  }
+
+  .hos-toolbar[data-orientation="vertical"] .hos-toolbar__separator {
+    width: auto;
+    height: 1px;
+    margin-inline: 0;
+    margin-block: var(--hos-space-1);
+  }
+
+  .hos-toolbar__spacer {
+    flex: 1 1 auto;
+  }
+}

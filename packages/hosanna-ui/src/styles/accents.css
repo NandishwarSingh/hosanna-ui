@@ -1,0 +1,90 @@
+/* Accent palettes.
+ *
+ * `blue` is the default and lives in the theme partials themselves, so nothing
+ * here is needed for it — an unset (or `blue`) `data-accent` simply inherits.
+ * Each accent below remaps only the nine accent-derived tokens; the neutrals,
+ * the danger/success/warning scales and `--hos-info` are deliberately untouched,
+ * since "info" is blue by convention regardless of what the product's accent is.
+ *
+ * The selector shape mirrors the theme handling in tokens.css: dark is the
+ * default, an explicit `data-theme` wins in both directions, and the
+ * media-query fallback covers the case where the user has pinned neither.
+ */
+@layer hosanna.tokens {
+
+  :root[data-accent="violet"],
+  [data-theme="dark"][data-accent="violet"] {
+    @import "./_accent-violet-dark.css";
+  }
+
+  [data-theme="light"][data-accent="violet"] {
+    @import "./_accent-violet-light.css";
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]):not([data-theme="light"])[data-accent="violet"] {
+      @import "./_accent-violet-light.css";
+    }
+  }
+
+  :root[data-accent="teal"],
+  [data-theme="dark"][data-accent="teal"] {
+    @import "./_accent-teal-dark.css";
+  }
+
+  [data-theme="light"][data-accent="teal"] {
+    @import "./_accent-teal-light.css";
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]):not([data-theme="light"])[data-accent="teal"] {
+      @import "./_accent-teal-light.css";
+    }
+  }
+
+  :root[data-accent="green"],
+  [data-theme="dark"][data-accent="green"] {
+    @import "./_accent-green-dark.css";
+  }
+
+  [data-theme="light"][data-accent="green"] {
+    @import "./_accent-green-light.css";
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]):not([data-theme="light"])[data-accent="green"] {
+      @import "./_accent-green-light.css";
+    }
+  }
+
+  :root[data-accent="amber"],
+  [data-theme="dark"][data-accent="amber"] {
+    @import "./_accent-amber-dark.css";
+  }
+
+  [data-theme="light"][data-accent="amber"] {
+    @import "./_accent-amber-light.css";
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]):not([data-theme="light"])[data-accent="amber"] {
+      @import "./_accent-amber-light.css";
+    }
+  }
+
+  :root[data-accent="rose"],
+  [data-theme="dark"][data-accent="rose"] {
+    @import "./_accent-rose-dark.css";
+  }
+
+  [data-theme="light"][data-accent="rose"] {
+    @import "./_accent-rose-light.css";
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]):not([data-theme="light"])[data-accent="rose"] {
+      @import "./_accent-rose-light.css";
+    }
+  }
+
+}

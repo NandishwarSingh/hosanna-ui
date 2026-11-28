@@ -1,0 +1,120 @@
+@layer hosanna.components {
+  .hos-switch {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--hos-space-2-5);
+    --hos-switch-w: 32px;
+    --hos-switch-h: 18px;
+    --hos-switch-pad: 2px;
+  }
+
+  .hos-switch[data-size="sm"] {
+    --hos-switch-w: 26px;
+    --hos-switch-h: 15px;
+  }
+
+  /* Label first, control pushed to the far edge — the standard settings row. */
+  .hos-switch[data-label-position="start"] {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hos-switch__control {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    margin-top: calc((var(--hos-text-base-lh) - var(--hos-switch-h)) / 2);
+  }
+
+  .hos-switch__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .hos-switch__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .hos-switch__track {
+    display: inline-flex;
+    align-items: center;
+    width: var(--hos-switch-w);
+    height: var(--hos-switch-h);
+    padding: var(--hos-switch-pad);
+
+    background-color: var(--hos-border-strong);
+    border-radius: var(--hos-radius-full);
+
+    transition: background-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-switch__thumb {
+    width: calc(var(--hos-switch-h) - var(--hos-switch-pad) * 2);
+    height: calc(var(--hos-switch-h) - var(--hos-switch-pad) * 2);
+    border-radius: var(--hos-radius-full);
+    background-color: var(--hos-fg);
+    box-shadow: var(--hos-shadow-sm);
+
+    /* translate rather than margin/left: it runs on the compositor, so the
+     * thumb stays smooth even when toggling triggers an expensive re-render. */
+    transition: translate var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-switch__input:checked + .hos-switch__track {
+    background-color: var(--hos-accent);
+  }
+
+  .hos-switch__input:checked + .hos-switch__track .hos-switch__thumb {
+    translate: calc(var(--hos-switch-w) - var(--hos-switch-h)) 0;
+  }
+
+  .hos-switch__input:focus-visible + .hos-switch__track {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  .hos-switch__input:hover:not(:disabled) + .hos-switch__track {
+    background-color: var(--hos-fg-subtle);
+  }
+
+  .hos-switch__input:checked:hover:not(:disabled) + .hos-switch__track {
+    background-color: var(--hos-accent-hover);
+  }
+
+  .hos-switch[data-disabled] .hos-switch__track {
+    opacity: 0.5;
+  }
+
+  .hos-switch__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-0-5);
+    min-width: 0;
+  }
+
+  .hos-switch__label {
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    color: var(--hos-fg);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .hos-switch__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-switch[data-disabled] .hos-switch__label,
+  .hos-switch[data-disabled] .hos-switch__description {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,51 @@
+@layer hosanna.components {
+  .hos-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-1-5);
+    min-width: 0;
+  }
+
+  /* Label beside the control rather than above it — for settings panels and
+   * dense forms where vertical space is the scarce resource. */
+  .hos-field[data-orientation="horizontal"] {
+    display: grid;
+    grid-template-columns: var(--hos-field-label-width, 160px) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--hos-space-4);
+    row-gap: var(--hos-space-1);
+  }
+
+  .hos-field[data-orientation="horizontal"] > .hos-label {
+    /* Optically centre the label against the first line of the control. */
+    min-height: var(--hos-control-h-md);
+    align-items: center;
+  }
+
+  .hos-field[data-orientation="horizontal"] .hos-field__description,
+  .hos-field[data-orientation="horizontal"] .hos-field__error {
+    grid-column: 2;
+  }
+
+  .hos-field__control {
+    min-width: 0;
+  }
+
+  .hos-field__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-field__error {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-danger-fg);
+  }
+
+  /* `hidden` alone is overridden by the flex display above — the live region
+   * must stay in the tree while genuinely invisible. */
+  .hos-field__error[hidden] {
+    display: none;
+  }
+}

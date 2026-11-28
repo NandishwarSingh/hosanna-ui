@@ -1,0 +1,94 @@
+@layer hosanna.components {
+  .hos-breadcrumb {
+    min-width: 0;
+  }
+
+  .hos-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--hos-space-1);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .hos-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .hos-breadcrumb__link {
+    font-size: var(--hos-text-sm);
+    color: var(--hos-fg-muted);
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: var(--hos-radius-xs);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 20ch;
+
+    transition: color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-breadcrumb__link:hover {
+    color: var(--hos-fg);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hos-breadcrumb__link:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  .hos-breadcrumb__current {
+    font-size: var(--hos-text-sm);
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-fg);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hos-breadcrumb__separator {
+    display: inline-flex;
+    align-items: center;
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-breadcrumb__separator > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hos-breadcrumb__expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    padding-inline: var(--hos-space-1-5);
+
+    font-size: var(--hos-text-sm);
+    line-height: 1;
+    color: var(--hos-fg-muted);
+    background-color: var(--hos-surface-hover);
+    border-radius: var(--hos-radius-sm);
+    cursor: pointer;
+  }
+
+  .hos-breadcrumb__expand:hover {
+    background-color: var(--hos-surface-active);
+    color: var(--hos-fg);
+  }
+
+  .hos-breadcrumb__expand:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+}

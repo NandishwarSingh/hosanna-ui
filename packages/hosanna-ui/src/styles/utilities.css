@@ -1,0 +1,68 @@
+@layer hosanna.utilities {
+  /* A closed set of utilities — only what components themselves need, plus the
+   * few escape hatches every app ends up wanting. This is not a utility
+   * framework and should not grow into one. */
+
+  /* Visible to screen readers, invisible on screen. Used by every icon-only
+   * control, live region and skip link in the library. */
+  .hos-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Same, until focused — the skip-link pattern. */
+  .hos-sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .hos-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Line clamping needs the -webkit- prefixed box model in every engine that
+   * currently ships it, including Firefox. */
+  .hos-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--hos-clamp-lines, 2);
+    line-clamp: var(--hos-clamp-lines, 2);
+    overflow: hidden;
+  }
+
+  .hos-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hos-mono {
+    font-family: var(--hos-font-mono);
+  }
+
+  /* Any scrollable region that could exceed its container. Pairs with the
+   * rule that page bodies must never scroll horizontally. */
+  .hos-scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .hos-scroll-y {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}

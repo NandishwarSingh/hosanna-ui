@@ -1,0 +1,163 @@
+@layer hosanna.components {
+  .hos-toast__viewport {
+    position: fixed;
+    z-index: var(--hos-z-toast);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-2);
+
+    width: min(400px, calc(100vw - var(--hos-space-8)));
+    padding: var(--hos-space-4);
+
+    /* The viewport spans a corner but must not block the page underneath it —
+     * only the toasts themselves take pointer input. */
+    pointer-events: none;
+  }
+
+  .hos-toast__live {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-2);
+  }
+
+  .hos-toast__viewport[data-position^="top"] {
+    top: 0;
+  }
+
+  .hos-toast__viewport[data-position^="bottom"] {
+    bottom: 0;
+    /* Newest nearest the edge the user is looking at. */
+    flex-direction: column-reverse;
+  }
+
+  .hos-toast__viewport[data-position^="bottom"] .hos-toast__live {
+    flex-direction: column-reverse;
+  }
+
+  .hos-toast__viewport[data-position$="left"] {
+    left: 0;
+    align-items: flex-start;
+  }
+
+  .hos-toast__viewport[data-position$="right"] {
+    right: 0;
+    align-items: flex-end;
+  }
+
+  .hos-toast__viewport[data-position$="center"] {
+    left: 50%;
+    translate: -50% 0;
+    align-items: center;
+  }
+
+  .hos-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hos-space-2-5);
+    width: 100%;
+
+    padding: var(--hos-space-3);
+
+    background-color: var(--hos-surface-overlay);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    box-shadow: var(--hos-shadow-lg);
+
+    pointer-events: auto;
+  }
+
+  .hos-toast[data-state="open"] {
+    animation: hos-toast-in var(--hos-dur-base) var(--hos-ease-out);
+  }
+
+  .hos-toast[data-state="closed"] {
+    animation: hos-toast-out var(--hos-dur-fast) var(--hos-ease-in) forwards;
+  }
+
+  /* Toasts at the top of the screen should arrive from above, not below. */
+  .hos-toast[data-side="top"][data-state="open"] {
+    animation-name: hos-toast-in-top;
+  }
+
+  @keyframes hos-toast-in-top {
+    from {
+      opacity: 0;
+      translate: 0 -12px;
+      scale: 0.98;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  .hos-toast__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hos-space-0-5);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .hos-toast__title {
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-text-base-lh);
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-fg);
+  }
+
+  .hos-toast__description {
+    font-size: var(--hos-text-sm);
+    line-height: var(--hos-text-sm-lh);
+    color: var(--hos-fg-muted);
+    text-wrap: pretty;
+  }
+
+  .hos-toast__action {
+    flex: none;
+    align-self: center;
+
+    height: var(--hos-control-h-sm);
+    padding-inline: var(--hos-space-2);
+
+    font-size: var(--hos-text-sm);
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-accent-fg);
+
+    border-radius: var(--hos-radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: background-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-toast__action:hover {
+    background-color: var(--hos-accent-subtle);
+  }
+
+  .hos-toast__action:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+  }
+
+  .hos-toast__close {
+    flex: none;
+    margin: -2px -4px 0 0;
+  }
+
+  @media (max-width: 480px) {
+    .hos-toast__viewport {
+      width: 100%;
+      padding: var(--hos-space-2);
+      padding-bottom: max(var(--hos-space-2), env(safe-area-inset-bottom));
+      align-items: stretch;
+    }
+
+    .hos-toast__viewport[data-position$="center"] {
+      left: 0;
+      translate: none;
+    }
+  }
+}

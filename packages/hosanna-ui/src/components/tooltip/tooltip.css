@@ -1,0 +1,66 @@
+@layer hosanna.components {
+  .hos-tooltip {
+    position: fixed;
+    z-index: var(--hos-z-tooltip);
+
+    max-width: 260px;
+    padding: var(--hos-space-1-5) var(--hos-space-2);
+
+    /* Inverted against the page: a tooltip is a temporary overlay, and making
+     * it the same colour as every other panel makes it read as one. */
+    background-color: var(--hos-fg);
+    color: var(--hos-bg);
+    border-radius: var(--hos-radius-sm);
+    box-shadow: var(--hos-shadow-md);
+
+    font-size: var(--hos-text-xs);
+    line-height: var(--hos-text-xs-lh);
+    font-weight: var(--hos-weight-medium);
+    text-wrap: pretty;
+
+    /* Never intercepts the pointer — a tooltip that can be hovered blocks the
+     * thing it is describing. */
+    pointer-events: none;
+    transform-origin: var(--hos-transform-origin, center);
+  }
+
+  .hos-tooltip[data-state="open"] {
+    animation: hos-pop-in var(--hos-dur-instant) var(--hos-ease-out);
+  }
+
+  .hos-tooltip[data-state="closed"] {
+    animation: hos-pop-out var(--hos-dur-instant) var(--hos-ease-in) forwards;
+  }
+
+  .hos-tooltip__arrow {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    rotate: 45deg;
+    background-color: inherit;
+  }
+
+  .hos-tooltip[data-side="top"] .hos-tooltip__arrow {
+    bottom: -3px;
+    left: var(--hos-arrow-x, 50%);
+    margin-left: -3.5px;
+  }
+
+  .hos-tooltip[data-side="bottom"] .hos-tooltip__arrow {
+    top: -3px;
+    left: var(--hos-arrow-x, 50%);
+    margin-left: -3.5px;
+  }
+
+  .hos-tooltip[data-side="left"] .hos-tooltip__arrow {
+    right: -3px;
+    top: var(--hos-arrow-y, 50%);
+    margin-top: -3.5px;
+  }
+
+  .hos-tooltip[data-side="right"] .hos-tooltip__arrow {
+    left: -3px;
+    top: var(--hos-arrow-y, 50%);
+    margin-top: -3.5px;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "hosanna-ui-docs",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "next dev --port 4321",
+    "build": "next build",
+    "start": "next start --port 4321",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hosanna-ui": "workspace:*",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

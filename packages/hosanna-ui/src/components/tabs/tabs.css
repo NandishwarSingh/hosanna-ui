@@ -1,0 +1,202 @@
+@layer hosanna.components {
+  .hos-tabs {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .hos-tabs[data-orientation="vertical"] {
+    flex-direction: row;
+    gap: var(--hos-space-4);
+  }
+
+  .hos-tabs__list {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-1);
+    min-width: 0;
+    /* A long tab set scrolls rather than wrapping — a wrapped tablist reads as
+     * two separate rows of navigation. */
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hos-tabs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hos-tabs__list[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: visible;
+  }
+
+  .hos-tabs__list[data-variant="line"] {
+    border-bottom: var(--hos-border-width) solid var(--hos-border);
+    gap: var(--hos-space-4);
+  }
+
+  .hos-tabs__list[data-variant="line"][data-orientation="vertical"] {
+    border-bottom: none;
+    border-inline-end: var(--hos-border-width) solid var(--hos-border);
+    gap: 0;
+  }
+
+  .hos-tabs__list[data-variant="solid"] {
+    padding: var(--hos-space-1);
+    background-color: var(--hos-bg-sunken);
+    border-radius: var(--hos-radius-md);
+  }
+
+  .hos-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hos-space-1-5);
+    flex: none;
+
+    height: var(--hos-control-h-md);
+    padding-inline: var(--hos-space-1);
+
+    font-size: var(--hos-text-base);
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-fg-muted);
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-tabs__tab:hover:not([data-disabled]) {
+    color: var(--hos-fg);
+  }
+
+  .hos-tabs__tab[data-selected] {
+    color: var(--hos-fg);
+  }
+
+  .hos-tabs__tab[data-disabled] {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .hos-tabs__tab:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: -2px;
+    border-radius: var(--hos-radius-sm);
+  }
+
+  /* The active indicator belongs to the list, not to each tab: one line that
+   * slides to the tab you clicked, rather than one line per tab scaling out
+   * here while another scales in over there. It sits on the list's border so
+   * it overlaps the 1px rule exactly instead of stacking a second line on it.
+   *
+   * TabList writes the two custom properties; `data-indicator` marks that they
+   * hold a real measurement, and `data-animate` that the first one has been
+   * taken and the indicator may now travel. */
+  .hos-tabs__list[data-variant="line"]::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+
+    /* Physical `left`/`bottom` on purpose. The offsets come from offsetLeft
+     * and offsetTop, which are physical, so a logical inset would anchor the
+     * indicator to the far edge under RTL and translate it off the list. */
+    left: 0;
+    bottom: calc(var(--hos-border-width) * -1);
+    width: var(--hos-tabs-indicator-size, 0px);
+    height: 2px;
+    translate: var(--hos-tabs-indicator-pos, 0px) 0;
+
+    background-color: var(--hos-accent);
+    border-radius: var(--hos-radius-full) var(--hos-radius-full) 0 0;
+  }
+
+  .hos-tabs__list[data-variant="line"][data-indicator]::after {
+    opacity: 1;
+  }
+
+  /* Only the travel is animated. Duration comes from a token, which the
+   * reduced-motion block in base.css collapses to 1ms. */
+  .hos-tabs__list[data-variant="line"][data-animate]::after {
+    transition:
+      translate var(--hos-dur-base) var(--hos-ease-out),
+      width var(--hos-dur-base) var(--hos-ease-out);
+  }
+
+  .hos-tabs__list[data-orientation="vertical"] .hos-tabs__tab[data-variant="line"] {
+    justify-content: flex-start;
+    padding-inline: var(--hos-space-3);
+  }
+
+  .hos-tabs__list[data-variant="line"][data-orientation="vertical"]::after {
+    left: auto;
+    top: 0;
+    bottom: auto;
+    inset-inline-end: calc(var(--hos-border-width) * -1);
+    width: 2px;
+    height: var(--hos-tabs-indicator-size, 0px);
+    translate: 0 var(--hos-tabs-indicator-pos, 0px);
+    border-radius: var(--hos-radius-full) 0 0 var(--hos-radius-full);
+  }
+
+  .hos-tabs__list[data-variant="line"][data-orientation="vertical"][data-animate]::after {
+    transition:
+      translate var(--hos-dur-base) var(--hos-ease-out),
+      height var(--hos-dur-base) var(--hos-ease-out);
+  }
+
+  .hos-tabs__tab[data-variant="solid"] {
+    height: calc(var(--hos-control-h-md) - var(--hos-space-1) * 2);
+    padding-inline: var(--hos-space-3);
+    border-radius: var(--hos-radius-sm);
+    transition:
+      color var(--hos-dur-fast) var(--hos-ease-out),
+      background-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-tabs__tab[data-variant="solid"][data-selected] {
+    background-color: var(--hos-surface);
+    box-shadow: var(--hos-shadow-sm);
+  }
+
+  .hos-tabs__tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: var(--hos-space-1);
+
+    font-size: var(--hos-text-2xs);
+    font-variant-numeric: tabular-nums;
+
+    background-color: var(--hos-surface-active);
+    color: var(--hos-fg-muted);
+    border-radius: var(--hos-radius-full);
+  }
+
+  .hos-tabs__tab[data-selected] .hos-tabs__tab-badge {
+    background-color: var(--hos-accent-subtle);
+    color: var(--hos-accent-fg);
+  }
+
+  .hos-tabs__panel {
+    padding-block-start: var(--hos-space-4);
+    min-width: 0;
+    outline: none;
+  }
+
+  .hos-tabs__panel:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+    border-radius: var(--hos-radius-sm);
+  }
+
+  .hos-tabs[data-orientation="vertical"] .hos-tabs__panel {
+    padding-block-start: 0;
+    flex: 1 1 auto;
+  }
+}

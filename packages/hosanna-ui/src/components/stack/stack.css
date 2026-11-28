@@ -1,0 +1,27 @@
+@layer hosanna.components {
+  .hos-stack {
+    display: flex;
+    gap: var(--hos-stack-gap, var(--hos-space-2));
+    align-items: var(--hos-stack-align, stretch);
+    justify-content: var(--hos-stack-justify, flex-start);
+    /* Flex children refuse to shrink below their content width by default,
+     * which is what makes long text blow a row layout out sideways. */
+    min-width: 0;
+  }
+
+  .hos-stack[data-direction="row"] {
+    flex-direction: row;
+  }
+
+  .hos-stack[data-direction="column"] {
+    flex-direction: column;
+  }
+
+  .hos-stack[data-wrap] {
+    flex-wrap: wrap;
+  }
+
+  .hos-stack[data-grow] {
+    flex: 1 1 auto;
+  }
+}

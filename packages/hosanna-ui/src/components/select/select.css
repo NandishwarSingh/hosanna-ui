@@ -1,0 +1,202 @@
+@layer hosanna.components {
+  .hos-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hos-space-2);
+    width: 100%;
+    min-width: 0;
+
+    height: var(--hos-control-h-md);
+    padding-inline: var(--hos-control-px-md);
+
+    background-color: var(--hos-surface);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    color: var(--hos-fg);
+
+    font-size: var(--hos-text-base);
+    text-align: start;
+    cursor: pointer;
+
+    transition:
+      border-color var(--hos-dur-fast) var(--hos-ease-out),
+      background-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-select[data-size="sm"] {
+    height: var(--hos-control-h-sm);
+    padding-inline: var(--hos-control-px-sm);
+    font-size: var(--hos-text-sm);
+    border-radius: var(--hos-radius-sm);
+  }
+
+  .hos-select[data-size="lg"] {
+    height: var(--hos-control-h-lg);
+    padding-inline: var(--hos-control-px-lg);
+    font-size: var(--hos-text-md);
+  }
+
+  .hos-select:hover:not(:disabled) {
+    border-color: var(--hos-border-strong);
+  }
+
+  .hos-select:focus-visible {
+    border-color: var(--hos-accent);
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: 0;
+  }
+
+  .hos-select[data-open] {
+    border-color: var(--hos-accent);
+  }
+
+  .hos-select[data-invalid] {
+    border-color: var(--hos-danger);
+  }
+
+  .hos-select:disabled {
+    background-color: var(--hos-bg-sunken);
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .hos-select[data-placeholder] .hos-select__value {
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-select__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hos-select__chevron {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    color: var(--hos-fg-subtle);
+    transition: rotate var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-select[data-open] .hos-select__chevron {
+    rotate: 180deg;
+  }
+
+  /* --- list ---------------------------------------------------------------- */
+
+  .hos-select__list {
+    z-index: var(--hos-z-popover);
+    /* Width comes from the trigger so the list lines up under it, but a long
+     * option is allowed to widen it rather than being truncated. */
+    min-width: var(--hos-anchor-width, 180px);
+    max-width: min(90vw, 420px);
+    /* Never taller than the space the positioner measured. */
+    max-height: min(var(--hos-available-height, 320px), 320px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: var(--hos-space-1);
+
+    background-color: var(--hos-surface-overlay);
+    border: var(--hos-border-width) solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    box-shadow: var(--hos-shadow-lg);
+
+    transform-origin: var(--hos-transform-origin, center top);
+  }
+
+  .hos-select__list[data-state="open"] {
+    animation: hos-pop-in var(--hos-dur-fast) var(--hos-ease-out);
+  }
+
+  .hos-select__list[data-state="closed"] {
+    animation: hos-pop-out var(--hos-dur-instant) var(--hos-ease-in) forwards;
+  }
+
+  .hos-select__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hos-space-2);
+
+    padding: var(--hos-space-1-5) var(--hos-space-2);
+    border-radius: var(--hos-radius-sm);
+
+    font-size: var(--hos-text-base);
+    color: var(--hos-fg);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+
+  .hos-select__list[data-size="sm"] .hos-select__item {
+    font-size: var(--hos-text-sm);
+    padding-block: var(--hos-space-1);
+  }
+
+  /* Focus alone draws the highlight; the pointer gets one by *taking* focus
+   * (`focusOnHover` in the roving-focus hook). Lighting `:hover` as well would
+   * put two rows up at once the moment the two diverge — hover following the
+   * cursor, focus staying on the row the arrows left behind. */
+  .hos-select__item:focus {
+    background-color: var(--hos-surface-hover);
+  }
+
+  .hos-select__item[data-selected] {
+    color: var(--hos-accent-fg);
+  }
+
+  .hos-select__item[data-disabled] {
+    color: var(--hos-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  .hos-select__item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .hos-select__item-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hos-select__item-description {
+    font-size: var(--hos-text-xs);
+    line-height: var(--hos-text-xs-lh);
+    color: var(--hos-fg-muted);
+  }
+
+  .hos-select__item-check {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    /* Kept in the layout at all times so selecting an option does not shift the
+     * text of every row beside it. */
+    opacity: 0;
+  }
+
+  .hos-select__item[data-selected] .hos-select__item-check {
+    opacity: 1;
+  }
+
+  .hos-select__group-label {
+    padding: var(--hos-space-1-5) var(--hos-space-2) var(--hos-space-1);
+    font-size: var(--hos-text-xs);
+    font-weight: var(--hos-weight-medium);
+    letter-spacing: var(--hos-tracking-wide);
+    text-transform: uppercase;
+    color: var(--hos-fg-subtle);
+  }
+
+  .hos-select__separator {
+    height: 1px;
+    margin: var(--hos-space-1) calc(var(--hos-space-1) * -1);
+    background-color: var(--hos-border-subtle);
+  }
+}

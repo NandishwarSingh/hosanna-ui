@@ -1,0 +1,15 @@
+@layer hosanna.components {
+  /* Fills its container and nothing more. Give the parent a height — a hero, a
+   * card, a `position: absolute; inset: 0` backdrop — and this follows it. The
+   * drawing buffer is set in JS and does not affect layout, so the element's
+   * own ResizeObserver cannot feed back into itself. */
+  .hos-gradient {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* It is decoration: never let it eat a click meant for the content above. */
+    pointer-events: none;
+    /* The canvas is opaque, and its edges are the container's edges. */
+    background-repeat: no-repeat;
+  }
+}

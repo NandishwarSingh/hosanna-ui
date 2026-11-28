@@ -1,0 +1,38 @@
+@layer hosanna.components {
+  .hos-kbd-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .hos-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 1.4em;
+    height: 1.5em;
+    padding-inline: 0.4em;
+
+    font-family: var(--hos-font-mono);
+    font-size: 0.72rem;
+    line-height: 1;
+    font-weight: var(--hos-weight-medium);
+    color: var(--hos-fg-muted);
+
+    background-color: var(--hos-surface-raised);
+    border: var(--hos-border-width) solid var(--hos-border-strong);
+    /* A single-pixel bottom edge reads as a keycap without resorting to a
+     * skeuomorphic gradient. */
+    border-bottom-width: 2px;
+    border-radius: var(--hos-radius-sm);
+
+    user-select: none;
+  }
+
+  .hos-kbd[data-size="sm"] {
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+}
