@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# The library's build is committed so it installs straight from GitHub.
+!packages/hosanna-ui/dist/
 .next/
 out/
 *.tsbuildinfo

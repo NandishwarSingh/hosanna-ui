@@ -17,18 +17,15 @@ components are held to.
 
 ## Install
 
-It isn't on npm yet. Build it from this repo, then install it into your app
-from the local path:
+It isn't on npm yet. Install it straight from GitHub; the built package is
+committed, so there's nothing to build:
 
 ```sh
-git clone https://github.com/NandishwarSingh/hosanna-ui
-cd hosanna-ui
-pnpm install
-pnpm build
-
-# in your app
-pnpm add file:../hosanna-ui/packages/hosanna-ui
+pnpm add "github:NandishwarSingh/hosanna-ui#path:packages/hosanna-ui"
 ```
+
+To work on it, clone the repo, `pnpm install`, then `pnpm build` after every
+change; CI fails if the committed `packages/hosanna-ui/dist` is out of date.
 
 ```tsx
 // app/layout.tsx
